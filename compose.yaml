@@ -1,0 +1,5 @@
+services:
+  rozhisab:
+    build: .
+    ports:
+      - "${ROZHISAB_PORT:-8080}:80"

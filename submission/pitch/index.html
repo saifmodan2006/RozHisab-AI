@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RozHisab AI · Round 2 pitch</title>
+  <link rel="stylesheet" href="pitch.css">
+</head>
+<body>
+<main>
+  <section class="slide dark cover">
+    <div class="eyebrow">Round 2 · Livelihoods and small business</div>
+    <div class="cover-layout">
+      <div>
+        <h1>RozHisab <em>AI</em></h1>
+        <div class="cover-line">Every Workday Counts.<br>Every Rupee Matters.</div>
+        <p>A Hindi voice ledger for construction workers who get paid in parts.</p>
+      </div>
+      <figure class="phone">
+        <img src="assets/mobile-ledger.png" alt="Running RozHisab demo on a narrow viewport, showing 800 rupees earned, 500 received and 300 pending">
+        <figcaption>Running prototype · fictional demo records</figcaption>
+      </figure>
+    </div>
+    <footer><span>RozHisab AI</span><span>01 / 09</span></footer>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">The problem</div>
+    <h2>Work and pay happen<br>on different days.</h2>
+    <div class="problem-layout">
+      <div class="large-copy">A worker needs to know what each contractor still owes.</div>
+      <div>
+        <p>A day’s wage, a partial cash payment and a later receipt can be spread across memory, paper and messages. The worker has to reconstruct the balance.</p>
+        <p>Typing a record after a shift adds another task. Speaking a short sentence gives the worker a way to record the payment at the time it happens.</p>
+      </div>
+    </div>
+    <div class="sequence"><span>₹800 earned</span><span>₹300 received</span><span>₹200 received later</span><strong>₹300 pending</strong></div>
+    <p class="caption">Illustrative ledger for one contractor</p>
+    <footer><span>RozHisab AI</span><span>02 / 09</span></footer>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">The solution</div>
+    <h2>Say it. Hear it. Confirm it.</h2>
+    <div class="voice-layout">
+      <div>
+        <blockquote>“Aaj Ramesh ke site par 800 rupaye kamaye aur 300 rupaye mile.”</blockquote>
+        <p>RozHisab asks for the employer, date or payment when details are missing. It reads back the complete draft and accepts a correction before saving.</p>
+        <p>The worker can ask what is still due or record the next receipt with another tap. Readable replies and optional text entry share the same checks.</p>
+      </div>
+      <figure class="desktop">
+        <img src="assets/desktop-ledger.png" alt="Actual empty ledger with the main microphone control, earned, received and pending totals, and recent entries">
+        <figcaption>Running prototype · empty personal ledger</figcaption>
+      </figure>
+    </div>
+    <footer><span>RozHisab AI</span><span>03 / 09</span></footer>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Implemented workflow</div>
+    <h2>Fix the amount before it counts.</h2>
+    <div class="flow-layout">
+      <ol class="flow">
+        <li><b>01</b><div><strong>Draft ₹700 earned and ₹300 received.</strong><span>Review shows ₹400 projected pending.</span></div></li>
+        <li><b>02</b><div><strong>Change earnings to ₹800.</strong><span>The ₹300 receipt stays. Confirm the revised draft.</span></div></li>
+        <li><b>03</b><div><strong>Ask what Ramesh owes.</strong><span>The saved ledger answers ₹500 pending.</span></div></li>
+        <li><b>04</b><div><strong>Confirm a separate ₹200 receipt.</strong><span>₹300 stays pending after a reload.</span></div></li>
+      </ol>
+      <figure class="review">
+        <img src="assets/confirmation.png" alt="Running demo shows corrected unsaved draft, 800 rupees earned, 300 received, and 500 projected pending">
+        <figcaption>Running prototype · corrected review via text entry</figcaption>
+      </figure>
+    </div>
+    <footer><span>RozHisab AI</span><span>04 / 09</span></footer>
+  </section>
+
+  <section class="slide dark">
+    <div class="eyebrow">Addressable market</div>
+    <h2>Start with a specific worker<br>in one community.</h2>
+    <div class="market-layout">
+      <div class="market-number">
+        <strong>≈ 7.35 crore</strong>
+        <p>India’s construction workforce in 2022–23, a broad sector estimate.</p>
+      </div>
+      <div class="market-detail">
+        <h3>Initial serviceable segment</h3>
+        <p>Hindi-speaking daily-wage construction workers using Android who receive partial contractor payments. The national size of this overlap is unestimated.</p>
+        <p>Use enrolment screening to measure the reachable share in the first community.</p>
+      </div>
+    </div>
+    <p class="source">Calculation: 56.5 crore workers × 13.0% in construction. <a href="https://www.indiabudget.gov.in/budget2024-25/economicsurvey/doc/echapter.pdf">Government of India, Economic Survey 2023–24, chapter VIII, §8.6</a>.</p>
+    <footer><span>RozHisab AI</span><span>05 / 09</span></footer>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Architecture and dependencies</div>
+    <h2>A browser-based ledger with no app API keys.</h2>
+    <div class="sequence"><span>Browser speech</span><span>Deterministic parser</span><span>Worker confirmation</span><strong>IndexedDB</strong></div>
+    <div class="dependency-list">
+      <div><h3>Recognition and synthesis</h3><p>Browser and device supply speech. Hindi voices, permissions and connectivity vary. Audio may be processed remotely. Production service price and SLA are unknown.</p></div>
+      <div><h3>React, TypeScript, Vite and Lucide</h3><p>Open-source packages bundled locally. A fresh build needs access to the package registry or a prepared cache.</p></div>
+      <div><h3>Docker, Node and nginx</h3><p>Static serving starts locally without credentials. Registry rate limits may affect new builds. Public hosting and traffic can cost extra.</p></div>
+    </div>
+    <footer><span>RozHisab AI</span><span>06 / 09</span></footer>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Reliability and limits</div>
+    <h2>Every saved rupee has a confirmed entry.</h2>
+    <div class="rule-list">
+      <div><h3>Confirm the exact fields</h3><p>The draft shows the employer, exact date, earned amount and received amount. A correction requires a fresh confirmation.</p></div>
+      <div><h3>Commit together</h3><p>Combined work and payment save together. Replaying a command does not duplicate it. Saved corrections retain old and new values.</p></div>
+      <div><h3>Keep contractors separate</h3><p>Integer-paise arithmetic keeps unpaid wages visible when another contractor has paid an advance. Weekly receipts and current balances are distinct.</p></div>
+      <div><h3>Know where records live</h3><p>One browser profile stores self-reported, unverified records. Clearing site data can erase them. A JSON export is available. Speech compatibility depends on the device.</p></div>
+    </div>
+    <footer><span>RozHisab AI</span><span>07 / 09</span></footer>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Proposed go-to-market</div>
+    <h2>Onboard 100 workers<br>in one community.</h2>
+    <p class="lead">An eight-week pilot across 2–3 locations. Recruitment, retention and partner interest are still to be measured.</p>
+    <ol class="pilot">
+      <li><strong>Recruit in person</strong><p>Approach worker groups, community organizations and site contacts for referrals. Keep participation worker-led and voluntary.</p></li>
+      <li><strong>Teach one task</strong><p>Use a Hindi walkthrough and try a practice entry on the worker’s own phone. Check speech availability during onboarding.</p></li>
+      <li><strong>Expand if the pilot works</strong><p>Propose 1,000 workers later through local outreach partners. Test the cost of onboarding and support before committing to a pricing model.</p></li>
+    </ol>
+    <footer><span>RozHisab AI</span><span>08 / 09</span></footer>
+  </section>
+
+  <section class="slide dark">
+    <div class="eyebrow">Pilot measurement and Round 3</div>
+    <h2>Measure whether workers can<br>use the ledger on their own.</h2>
+    <div class="target-grid">
+      <div><strong>≥80%</strong><p>Complete a wage entry and retrieve a balance by voice without typing. Observe one standard task per participant.</p></div>
+      <div><strong>≥95%</strong><p>Of sampled saved entries match the employer, amounts and date the worker confirms in an independent review.</p></div>
+      <div><strong>≥60%</strong><p>Use it in week eight. Count enrolled workers with at least one saved entry or observed balance query that week.</p></div>
+      <div><strong>&lt;60 sec</strong><p>Balance retrieval. Time from the first tap to the correct visible or spoken answer in the standard task.</p></div>
+    </div>
+    <p class="next"><b>Round 3.</b> Use pilot findings to improve Hindi phrasing and device coverage. Test export recovery and support needs before expanding.</p>
+    <footer><span>RozHisab AI · Proposed targets</span><span>09 / 09</span></footer>
+  </section>
+</main>
+</body>
+</html>
