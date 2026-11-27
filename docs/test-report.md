@@ -12,9 +12,9 @@
 | `npm run test:browser` | Six passed with Playwright’s Chromium build against the local preview and with installed Chrome against the Docker build. Coverage includes the text workflow, saved corrections, cancellation, workspace isolation, JSON export, write-failure retry, the narrow Hindi interface, recoverable speech errors and two mocked voice workflows. Browser tests use actual IndexedDB with an injected fault in the failure case. |
 | Speech mocks | Verified denied permission, network error, unavailable recognition, absent Hindi voice, interim/repeated final events, and a full Hindi demo sequence including playback exclusion, ₹500 pending and ₹300 pending after a new receipt and reload. Recognition and synthesis are simulated where the test says so. |
 | `docker compose up` | Ran from a fresh extraction of the source with no `.env`, app keys or host dependencies in the extracted directory. nginx served the main screen and route fallback on localhost:8080. |
-| App visual review | Inspected desktop at 1440×940, emulated mobile at 393×852 and the corrected confirmation panel. The separate 360×800 browser test checked reachable controls and no horizontal overflow. Screenshot capture checked for page and console errors. Actual phone rendering is pending. |
+| App visual review | Checked Home, History, Employers, employer details, and both Settings languages at 1440, 768, 393, and 320 pixels wide. Verified section navigation, logo loading, and no horizontal overflow or browser errors. Visually inspected the desktop and mobile captures and the corrected confirmation panel. Actual phone rendering is pending. |
 | Physical microphone access | The real Intel Smart Sound Technology microphone array opened as a live track on localhost using installed Chrome. The native recognition API was present. The probe retained no audio. |
-| Pitch | Nine pages, tagged PDF, 395,038 bytes. Rendered and visually inspected all nine pages. Extracted and checked the title, solution, market estimate, dependencies, go-to-market, pilot metrics and Round 3 text. The figures in the screenshots are also stated as editable and extractable text. |
+| Pitch | Nine pages, tagged PDF, under 0.5 MB. Rendered and visually inspected all nine pages. Extracted and checked the title, solution, market estimate, dependencies, go-to-market, pilot metrics and Round 3 text. The figures in the screenshots are also stated as editable and extractable text. |
 
 The first build exposed a missing CSS type declaration. Adding Vite’s client types resolved it. The first Windows production bundle then hit a native CSS-minifier load error. Production builds now bundle the small CSS file without minification. The JavaScript bundle is still minified.
 
@@ -24,7 +24,7 @@ The first build exposed a missing CSS type declaration. Adding Vite’s client t
 | --- | --- |
 | Spoken-audio check on Windows | Failed to transcribe. Played the synthetic English test phrase “Today eight hundred earned and three hundred received” through the system output during an unmocked Chrome microphone turn with English (India) selected. Chrome reported no speech, produced no transcript, and saved no entries. Pending remained ₹0. No installed Hindi synthesis voice was reported by the headless Chrome probe. |
 | Android Chrome voice and Hindi playback | Unrun. An Android demonstration device and human speaker were unavailable to this session. The automated voice tests establish handling of browser events and transcript content, and the Windows probe establishes physical input access. Live Hindi recognition and playback on the intended device still need verification. |
-| Genuine demo recording and upload | Unrun. The timed script and recording checklist are complete. No video, public repository or deployed URL was produced. |
+| Genuine demo recording and upload | Unrun. The timed script and recording checklist are complete. No video or deployed app URL was produced. |
 
 ## Complete the intended-device check
 

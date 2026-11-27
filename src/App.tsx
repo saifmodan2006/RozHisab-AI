@@ -201,13 +201,15 @@ export default function App() {
   const micDisabled = phase === 'saving' || phase === 'interpreting' || manageBusy || !db
   const onMic = busy ? assistant.stop : assistant.record
   const workspaceAction = isDemo ? t('Back to my ledger', 'मेरे हिसाब पर जाएं') : t('Open demo ledger', 'डेमो हिसाब खोलें')
+  const sectionName = navigation.find(item => item.id === section)
+  const employerEntries = activeEmployer ? rows.filter(entry => entry.employerId === activeEmployer.id) : []
 
   return <div className="shell">
     <a className="skip" href="#main">{t('Skip to ledger', 'हिसाब पर जाएं')}</a>
     <aside className="sidebar">
       <button className="brand" onClick={() => navigate('home')} aria-label="RozHisab AI home">
-        <span className="brand-icon"><BookOpen size={22}/></span>
-        <span><strong>RozHisab <em>AI</em></strong><small>{t('YOUR WAGE LEDGER', 'आपका मज़दूरी हिसाब')}</small></span>
+        <img className="brand-icon" src="/rozhisab-logo.svg" alt="" width={48} height={48}/>
+        <span><strong>RozHisab<span className="brand-ai">AI</span></strong><small>{t('Your wage ledger', 'आपका मज़दूरी हिसाब')}</small></span>
       </button>
       <nav aria-label={t('Main menu', 'मुख्य मेनू')}>{navigation.map(item => <button key={item.id}
         className={section === item.id ? 'active' : ''} aria-current={section === item.id ? 'page' : undefined}
@@ -221,7 +223,11 @@ export default function App() {
     </aside>
     <main id="main" className="main">
       <header className="topbar">
-        <div className="location"><BookOpen size={17}/><span>{isDemo ? t('Demo ledger', 'डेमो हिसाब') : t('My ledger', 'मेरा हिसाब')}</span></div>
+        <div className="location">
+          {isDemo ? <FlaskConical size={17}/> : <BookOpen size={17}/>}
+          <span>{isDemo ? t('Demo ledger', 'डेमो हिसाब') : t('My ledger', 'मेरा हिसाब')}</span>
+          {section !== 'home' && sectionName && <span className="location-page"><ChevronRight size={14}/>{t(sectionName.en, sectionName.hi)}</span>}
+        </div>
         <button className="lang-toggle" onClick={() => setPreferences({ ...preferences, ui: hi ? 'en' : 'hi' })}
           aria-label={hi ? 'Switch to English' : 'Switch interface to Hindi'}>{hi ? 'English' : 'हिन्दी'}</button>
       </header>
@@ -239,7 +245,6 @@ export default function App() {
             <div><h1>{t('My wage ledger', 'मेरा मज़दूरी हिसाब')}</h1><p>{t('Every workday counts. Every rupee matters.', 'हर काम का दिन और हर रुपया मायने रखता है।')}</p></div>
             <div className="date-pill"><CalendarDays size={17}/>{displayDate(currentDate)}</div>
           </div>
-          {metrics(sums)}
           <section className="voice-section" aria-labelledby="voice-title" ref={voicePanel}>
             <div className="voice-hero">
               <div className="voice-main">
@@ -289,14 +294,18 @@ export default function App() {
               <button className="primary" disabled={busy || manageBusy || !db || !textInput.trim()} type="submit"><Send size={17}/>{t('Send', 'भेजें')}</button></div>
             </form>}
           </section>
+          <section className="balance-section" aria-labelledby="home-balance">
+            <h2 id="home-balance" className="section-title">{t('Balance overview', 'हिसाब का सार')}</h2>
+            {metrics(sums)}
+          </section>
           <div className="lower-grid">
-            <section className="card recent">
-              <div className="card-heading"><h2><List size={20}/>{t('Recent entries', 'हाल की एंट्री')}</h2>
+            <section className="card recent" aria-labelledby="recent-title">
+              <div className="card-heading"><h2 id="recent-title"><List size={20}/>{t('Recent entries', 'हाल की एंट्री')}</h2>
                 <button className="link-button" onClick={() => navigate('history')}>{t('View history', 'इतिहास देखें')} <ArrowRight size={16}/></button></div>
               {entryList(rows.slice(0, 4), false)}
             </section>
-            <section className="card phrases">
-              <div className="card-heading"><h2><Mic size={19}/>{t('Try saying', 'ऐसे बोलकर देखें')}</h2></div>
+            <section className="card phrases" aria-labelledby="phrases-title">
+              <div className="card-heading"><h2 id="phrases-title"><Mic size={19}/>{t('Try saying', 'ऐसे बोलकर देखें')}</h2></div>
               <div><p>{t('“Aaj Ramesh ke site par 800 rupaye kamaye.”', '“आज रमेश की साइट पर 800 रुपये कमाए।”')}</p>
               <p>{t('“Ramesh ke kitne paise baaki hain?”', '“रमेश के कितने पैसे बाकी हैं?”')}</p>
               <p>{t('“Is hafte ka hisab batao.”', '“इस हफ्ते का हिसाब बताओ।”')}</p></div>
@@ -305,14 +314,32 @@ export default function App() {
         </>}
         {section === 'history' && <>
           <div className="page-heading"><div><h1>{t('Entry history', 'एंट्री का इतिहास')}</h1><p>{t('Review saved work, payments and corrections.', 'सेव किया काम, भुगतान और सुधार देखें।')}</p></div></div>
-          <section className="card">{entryList(rows, true)}</section>
+          <section className="card list-card" aria-labelledby="history-title">
+            <div className="card-heading">
+              <h2 id="history-title"><List size={20}/>{t('Saved entries', 'सेव की गई एंट्री')}</h2>
+              <span className="item-count">{hi ? rows.length + ' एंट्री' : rows.length + (rows.length === 1 ? ' entry' : ' entries')}</span>
+            </div>
+            {entryList(rows, true)}
+          </section>
         </>}
         {section === 'employers' && <>
           {activeEmployer && <button className="link-button back" onClick={() => setSelectedEmployer(undefined)}><ArrowLeft size={16}/>{t('All employers', 'सभी ठेकेदार')}</button>}
           <div className="page-heading"><div><h1>{activeEmployer ? employerLabel(activeEmployer) : t('Employers', 'ठेकेदार')}</h1>
             <p>{t('Work, payments and balances by contractor.', 'हर ठेकेदार का काम, भुगतान और बाकी रकम।')}</p></div></div>
-          {activeEmployer ? <>{metrics(totals(rows.filter(entry => entry.employerId === activeEmployer.id)))}
-            <section className="card">{entryList(rows.filter(entry => entry.employerId === activeEmployer.id), true)}</section></> : <section className="card">
+          {activeEmployer ? <>
+            <section className="balance-section" aria-labelledby="employer-balance">
+              <h2 id="employer-balance" className="section-title">{t('Employer balance', 'ठेकेदार का बाकी हिसाब')}</h2>
+              {metrics(totals(employerEntries))}
+            </section>
+            <section className="card list-card" aria-labelledby="employer-entries-title">
+              <div className="card-heading"><h2 id="employer-entries-title"><List size={20}/>{t('Work & payments', 'काम और भुगतान')}</h2></div>
+              {entryList(employerEntries, true)}
+            </section>
+          </> : <section className="card list-card" aria-labelledby="employers-title">
+            <div className="card-heading">
+              <h2 id="employers-title"><Building2 size={20}/>{t('Saved employers', 'सेव किए ठेकेदार')}</h2>
+              <span className="item-count">{hi ? ledger.employers.length + ' ठेकेदार' : ledger.employers.length + (ledger.employers.length === 1 ? ' employer' : ' employers')}</span>
+            </div>
             {ledger.employers.length ? <ul className="employer-list">{ledger.employers.map(employer => {
               const balance = sums.balances.get(employer.id) ?? 0
               return <li key={employer.id}><button onClick={() => setSelectedEmployer(employer.id)}>
@@ -325,27 +352,37 @@ export default function App() {
         </>}
         {section === 'settings' && <>
           <div className="page-heading"><div><h1>{t('Settings & help', 'सेटिंग और मदद')}</h1><p>{t('Manage voice, language and your browser records.', 'आवाज़, भाषा और रिकॉर्ड संभालें।')}</p></div></div>
-          <section className="card settings-card">
-            <h2><Volume2 size={20}/>{t('Language & voice', 'भाषा और आवाज़')}</h2>
-            <label>{t('Interface language', 'इंटरफ़ेस की भाषा')}<select value={ui} onChange={e => setPreferences({ ...preferences, ui: e.target.value as Preferences['ui'] })}><option value="en">English + Hinglish</option><option value="hi">हिन्दी</option></select></label>
-            <label>{t('Speech language', 'बोलने की भाषा')}<select value={locale} disabled={busy} onChange={e => setPreferences({ ...preferences, locale: e.target.value as Locale })}><option value="hi-IN">हिन्दी (भारत)</option><option value="en-IN">English (India)</option></select></label>
-            <label>{t('Read replies aloud', 'जवाब बोलकर सुनाएं')}<input type="checkbox" disabled={busy} checked={voice} onChange={e => setPreferences({ ...preferences, voice: e.target.checked })}/></label>
-            <p>{canRecognize() ? t('Recognition API detected. Microphone access and a reachable speech service are still required.', 'आवाज़ पहचान मिली। माइक की अनुमति और काम करती आवाज़ सेवा चाहिए।') : t('Voice recognition is unavailable here. Text entry is available.', 'यहां आवाज़ पहचान उपलब्ध नहीं। लिखकर बता सकते हैं।')}</p>
-            <p>{getVoice('hi-IN') ? t('Hindi voice detected.', 'हिंदी आवाज़ मिली।') : t('No Hindi voice detected. Choose English if installed, or read replies on screen.', 'हिंदी आवाज़ नहीं मिली। अंग्रेज़ी चुनें या स्क्रीन पर पढ़ें।')}</p>
-          </section>
-          <section className="card settings-card">
-            <h2><ShieldCheck size={20}/>{t('Your records', 'आपके रिकॉर्ड')}</h2>
-            <p>{t('One worker profile in this browser. Clearing site storage can erase your records. There is no cloud sync. Records are self-reported and unverified.', 'इस ब्राउज़र में एक ही कामगार का हिसाब है। साइट का डेटा हटाने पर रिकॉर्ड मिट सकते हैं। क्लाउड सिंक नहीं है। रिकॉर्ड कामगार ने खुद दर्ज किए हैं।')}</p>
-            <div className="inline-actions"><button className="secondary" disabled={!db || manageBusy} onClick={exportRecords}><Download size={18}/>{t('Export JSON', 'JSON डाउनलोड करें')}</button>
-              <button className="secondary" disabled={busy || manageBusy} onClick={switchWorkspace}><FlaskConical size={17}/>{workspaceAction}</button></div>
-          </section>
-          <section className="card settings-card">
-            <h2><CircleHelp size={20}/>{t('Microphone help', 'माइक की मदद')}</h2>
-            <p>{t('Open this site on localhost or HTTPS. Allow microphone access in site settings and check the browser microphone selection. Tap for each turn and wait until the reply finishes before speaking again.', 'localhost या HTTPS पर खोलें। साइट सेटिंग में माइक की अनुमति दें और सही माइक चुनें। हर बार बोलने से पहले माइक दबाएं और जवाब पूरा होने दें।')}</p>
-            <p>{t('Your browser’s speech service may use the internet and process audio remotely. This app keeps transcripts temporary and does not save audio.', 'ब्राउज़र की आवाज़ सेवा इंटरनेट इस्तेमाल कर सकती है। यह ऐप आवाज़ सेव नहीं करता और सुनी गई बात थोड़ी देर ही दिखाता है।')}</p>
-          </section>
+          <div className="settings-grid">
+            <section className="card settings-card speech-settings" aria-labelledby="speech-title">
+              <div className="card-heading"><h2 id="speech-title"><Volume2 size={20}/>{t('Language & voice', 'भाषा और आवाज़')}</h2></div>
+              <div className="settings-fields">
+                <label>{t('Interface language', 'इंटरफ़ेस की भाषा')}<select value={ui} onChange={e => setPreferences({ ...preferences, ui: e.target.value as Preferences['ui'] })}><option value="en">English + Hinglish</option><option value="hi">हिन्दी</option></select></label>
+                <label>{t('Speech language', 'बोलने की भाषा')}<select value={locale} disabled={busy} onChange={e => setPreferences({ ...preferences, locale: e.target.value as Locale })}><option value="hi-IN">हिन्दी (भारत)</option><option value="en-IN">English (India)</option></select></label>
+                <label>{t('Read replies aloud', 'जवाब बोलकर सुनाएं')}<input type="checkbox" disabled={busy} checked={voice} onChange={e => setPreferences({ ...preferences, voice: e.target.checked })}/></label>
+              </div>
+              <div className="settings-note">
+                <p>{canRecognize() ? t('This browser supports speech recognition. Allow microphone access to try it.', 'इस ब्राउज़र में आवाज़ पहचान है। इसे आज़माने के लिए माइक की अनुमति दें।') : t('Voice recognition is unavailable here. Text entry is available.', 'यहां आवाज़ पहचान उपलब्ध नहीं। लिखकर बता सकते हैं।')}</p>
+                <p>{getVoice('hi-IN') ? t('Hindi voice detected.', 'हिंदी आवाज़ मिली।') : t('No Hindi voice detected. Choose English if installed, or read replies on screen.', 'हिंदी आवाज़ नहीं मिली। अंग्रेज़ी चुनें या स्क्रीन पर पढ़ें।')}</p>
+              </div>
+            </section>
+            <section className="card settings-card" aria-labelledby="records-title">
+              <div className="card-heading"><h2 id="records-title"><ShieldCheck size={20}/>{t('Your records', 'आपके रिकॉर्ड')}</h2></div>
+              <p>{t('One worker profile in this browser. Clearing site storage can erase your records. There is no cloud sync. Records are self-reported and unverified.', 'इस ब्राउज़र में एक ही कामगार का हिसाब है। साइट का डेटा हटाने पर रिकॉर्ड मिट सकते हैं। क्लाउड सिंक नहीं है। रिकॉर्ड कामगार ने खुद दर्ज किए हैं।')}</p>
+              <div className="inline-actions"><button className="secondary" disabled={!db || manageBusy} onClick={exportRecords}><Download size={18}/>{t('Export JSON', 'JSON डाउनलोड करें')}</button>
+                <button className="secondary" disabled={busy || manageBusy} onClick={switchWorkspace}><FlaskConical size={17}/>{workspaceAction}</button></div>
+            </section>
+            <section className="card settings-card" aria-labelledby="help-title">
+              <div className="card-heading"><h2 id="help-title"><CircleHelp size={20}/>{t('Microphone help', 'माइक की मदद')}</h2></div>
+              <ol className="help-steps">
+                <li>{t('Open this site on localhost or HTTPS.', 'localhost या HTTPS पर खोलें।')}</li>
+                <li>{t('Allow microphone access and check the selected input in your browser.', 'माइक की अनुमति दें और ब्राउज़र में सही माइक चुनें।')}</li>
+                <li>{t('Tap the mic for each turn and wait for the reply before speaking again.', 'हर बार माइक दबाएं और जवाब पूरा होने दें।')}</li>
+              </ol>
+              <p>{t('Your browser’s speech service may use the internet and process audio remotely. This app keeps transcripts temporary and does not save audio.', 'ब्राउज़र की आवाज़ सेवा इंटरनेट इस्तेमाल कर सकती है। यह ऐप आवाज़ सेव नहीं करता और सुनी गई बात थोड़ी देर ही दिखाता है।')}</p>
+            </section>
+          </div>
         </>}
-        <footer>{t('RozHisab AI · Personal wage records', 'RozHisab AI · आपका मज़दूरी हिसाब')}</footer>
+        <footer>{isDemo ? t('RozHisab AI · Demo ledger', 'RozHisab AI · डेमो हिसाब') : t('RozHisab AI · Personal wage records', 'RozHisab AI · आपका मज़दूरी हिसाब')}</footer>
       </div>
     </main>
   </div>

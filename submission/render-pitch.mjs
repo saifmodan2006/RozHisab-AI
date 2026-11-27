@@ -38,6 +38,7 @@ try {
   await mobile.getByText('Saved to your ledger.').waitFor()
   await mobile.reload()
   await mobile.locator('.metric.pending .metric-amount').filter({ hasText: '₹300' }).waitFor()
+  await mobile.evaluate(() => window.scrollTo(0, 0))
   await mobile.screenshot({ path: local('./pitch/assets/mobile-ledger.png') })
   for (const page of [desktop, mobile]) {
     if (!await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)) throw new Error('Horizontal overflow')

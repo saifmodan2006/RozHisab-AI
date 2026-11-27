@@ -2,7 +2,8 @@
 
 The supplied dashboard shows **30 November 2026 at 11:59 p.m.** Verify the timezone in the hackathon dashboard. Use the submission form linked from that dashboard.
 
-- [ ] Publish the source as a public GitHub repository. Verify that the README, lockfile, Docker files and `.env.example` are visible when signed out and the submitted revision starts with `docker compose up`. Keep personal exports and secrets out of Git.
+- [x] Create the [public GitHub repository](https://github.com/saifmodan2006/RozHisab-AI) and publish the source.
+- [ ] Verify that the README, lockfile, Docker files and `.env.example` are visible when signed out and that the submitted revision starts with `docker compose up`. Keep personal exports and secrets out of Git.
 - [ ] Complete the intended-device microphone check in the [test report](test-report.md).
 - [ ] Record the walkthrough with a real microphone using the [2:40 script](demo-script.md). Upload as public or unlisted and verify signed-out playback under three minutes.
 - [x] Prepare the [text-extractable pitch PDF](../output/pdf/RozHisab-AI-Pitch.pdf) and editable deck source.
