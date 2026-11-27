@@ -14,7 +14,7 @@
 
 ## Recording checklist
 
-1. Open the same build in Chrome on the intended Android device over HTTPS, or use USB forwarding to localhost. Check the microphone and Hindi voice under Settings. Use readable replies if the device has no Hindi voice. Note the phone model, OS, browser version and connectivity.
+1. Open the [hosted build](https://saifmodan2006.github.io/RozHisab-AI/) in Chrome on the intended Android device. Check the microphone and Hindi voice under Settings. Use readable replies if the device has no Hindi voice. Note the phone model, OS, browser version and connectivity.
 2. Follow the real speech test in the [test report](test-report.md). Use the same spoken name throughout, and check the displayed spelling or script.
 3. Open the demo workspace, reset it to empty, silence notifications, and find a quiet place. Start the phone’s screen recorder with microphone and device audio if supported. Otherwise keep replies visible and narrate clearly.
 4. Tap once per utterance. Wait until the reply finishes before speaking again. Keep actual recognition, correction, confirmation and totals legible. Trim long waits. If a take fails, reset the demo and start a new take.

@@ -208,7 +208,7 @@ export default function App() {
     <a className="skip" href="#main">{t('Skip to ledger', 'हिसाब पर जाएं')}</a>
     <aside className="sidebar">
       <button className="brand" onClick={() => navigate('home')} aria-label="RozHisab AI home">
-        <img className="brand-icon" src="/rozhisab-logo.svg" alt="" width={48} height={48}/>
+        <img className="brand-icon" src={import.meta.env.BASE_URL + 'rozhisab-logo.svg'} alt="" width={48} height={48}/>
         <span><strong>RozHisab<span className="brand-ai">AI</span></strong><small>{t('Your wage ledger', 'आपका मज़दूरी हिसाब')}</small></span>
       </button>
       <nav aria-label={t('Main menu', 'मुख्य मेनू')}>{navigation.map(item => <button key={item.id}

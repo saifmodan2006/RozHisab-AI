@@ -24,7 +24,7 @@ The first build exposed a missing CSS type declaration. Adding Vite’s client t
 | --- | --- |
 | Spoken-audio check on Windows | Failed to transcribe. Played the synthetic English test phrase “Today eight hundred earned and three hundred received” through the system output during an unmocked Chrome microphone turn with English (India) selected. Chrome reported no speech, produced no transcript, and saved no entries. Pending remained ₹0. No installed Hindi synthesis voice was reported by the headless Chrome probe. |
 | Android Chrome voice and Hindi playback | Unrun. An Android demonstration device and human speaker were unavailable to this session. The automated voice tests establish handling of browser events and transcript content, and the Windows probe establishes physical input access. Live Hindi recognition and playback on the intended device still need verification. |
-| Genuine demo recording and upload | Unrun. The timed script and recording checklist are complete. No video or deployed app URL was produced. |
+| Genuine demo recording and upload | Unrun. The timed script and recording checklist are complete. |
 
 ## Complete the intended-device check
 

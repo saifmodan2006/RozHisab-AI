@@ -4,6 +4,10 @@
 
 RozHisab AI is a voice-first wage ledger for Hindi-speaking construction workers who receive partial payments from one or more contractors. It asks for missing details, reads back the entry, and saves only after confirmation. The hackathon theme is **Livelihoods and small business**.
 
+## Open on Android
+
+Open the [hosted app](https://saifmodan2006.github.io/RozHisab-AI/) in Chrome and switch to the demo ledger. Keep the speech language set to Hindi (India), then tap the mic and allow microphone access. The hosted ledger has separate browser storage from localhost.
+
 ## Run in Docker
 
 From the source directory, with Docker and Compose running:

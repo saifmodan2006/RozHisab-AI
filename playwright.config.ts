@@ -6,7 +6,7 @@ export default defineConfig({
   use: {
     ...devices['Desktop Chrome'],
     ...(process.env.ROZHISAB_CHROME_CHANNEL ? { channel: process.env.ROZHISAB_CHROME_CHANNEL } : {}),
-    baseURL: external ?? 'http://localhost:4173',
+    baseURL: external ? external.replace(/\/?$/, '/') : 'http://localhost:4173/',
   },
   webServer: external ? undefined : {
     command: 'npm run build && npm run preview -- --port 4173 --strictPort',

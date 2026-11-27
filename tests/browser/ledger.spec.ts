@@ -12,7 +12,7 @@ async function openText(page: Page) {
   await page.addInitScript(() => {
     Object.defineProperty(window.speechSynthesis, 'getVoices', { value: () => [] })
   })
-  await page.goto('/')
+  await page.goto('./')
   await page.getByRole('button', { name: 'Type instead' }).click()
 }
 
@@ -114,7 +114,7 @@ test('handles absent recognition and no Hindi voice and keeps text entry usable 
     for (const key of ['SpeechRecognition', 'webkitSpeechRecognition']) Object.defineProperty(window, key, { value: undefined })
     Object.defineProperty(window.speechSynthesis, 'getVoices', { value: () => [] })
   })
-  await page.goto('/')
+  await page.goto('./')
   await page.getByRole('button', { name: 'Tap to speak' }).click()
   await expect(page.getByRole('alert')).toContainText('Voice recognition is unavailable here')
   await expect(page.getByText('Hindi audio unavailable.')).toBeVisible()
@@ -152,7 +152,7 @@ test('mock recognition handles permission denial and ignores interim and repeate
     Object.defineProperty(window, 'SpeechRecognition', { value: Recognition })
     Object.defineProperty(window.speechSynthesis, 'getVoices', { value: () => [] })
   })
-  await page.goto('/')
+  await page.goto('./')
   await page.getByRole('button', { name: 'Tap to speak' }).click()
   await expect(page.getByRole('alert')).toContainText('permission was denied')
   await page.getByRole('button', { name: 'Tap to speak' }).click()
@@ -209,7 +209,7 @@ test('mock Hindi speech completes the demo without typing and excludes recogniti
       cancel: () => { clearTimeout(playback); speaking = false },
     } })
   })
-  await page.goto('/')
+  await page.goto('./')
   await page.getByRole('button', { name: 'Open demo ledger' }).click()
   const mic = page.getByRole('button', { name: 'Tap to speak' })
   await mic.click()
